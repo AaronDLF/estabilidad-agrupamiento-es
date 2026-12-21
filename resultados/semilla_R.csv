@@ -1,0 +1,4 @@
+corpus,media_abs,max_abs
+mlsum10k,0.0444,0.1814
+sib200,0.0130,0.0618
+wikinews,0.0258,0.0934

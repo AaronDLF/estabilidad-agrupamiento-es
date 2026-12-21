@@ -1,0 +1,20 @@
+# Fuentes de los corpus de evaluación. Cada archivo se descarga a datos/brutos/<nombre> y su suma
+# SHA-256 queda registrada en datos/brutos/SHA256SUMS (paso 01).
+
+[wikinews]
+descripcion = "Spanish Wikinews Clustering, variante p2p (título + entrada). 8 temas, 100 noticias por tema."
+licencia = "CC BY 2.5"
+referencia = "https://huggingface.co/datasets/ClementeH/SpanishWikinewsClustering"
+archivos = { "wikinews_p2p.parquet" = "https://huggingface.co/api/datasets/ClementeH/SpanishWikinewsClustering/parquet/p2p/test/0.parquet" }
+
+[sib200]
+descripcion = "SIB-200, subconjunto spa_Latn (oraciones de FLORES-200). 7 temas."
+licencia = "CC BY-SA 4.0"
+referencia = "https://arxiv.org/abs/2309.07445"
+archivos = { "sib200_train.parquet" = "https://huggingface.co/api/datasets/Davlan/sib200/parquet/spa_Latn/train/0.parquet", "sib200_validation.parquet" = "https://huggingface.co/api/datasets/Davlan/sib200/parquet/spa_Latn/validation/0.parquet", "sib200_test.parquet" = "https://huggingface.co/api/datasets/Davlan/sib200/parquet/spa_Latn/test/0.parquet" }
+
+[mlsum]
+descripcion = "MLSUM, parte en español (noticias de El País). El campo topic es la sección de la URL."
+licencia = "Uso restringido a investigación no comercial"
+referencia = "https://arxiv.org/abs/2004.14900"
+archivos = { "mlsum_es_train.jsonl" = "https://gitlab.lip6.fr/scialom/mlsum_data/-/raw/master/MLSUM/es_train.jsonl?inline=false", "mlsum_es_val.jsonl" = "https://gitlab.lip6.fr/scialom/mlsum_data/-/raw/master/MLSUM/es_val.jsonl?inline=false", "mlsum_es_test.jsonl" = "https://gitlab.lip6.fr/scialom/mlsum_data/-/raw/master/MLSUM/es_test.jsonl?inline=false" }

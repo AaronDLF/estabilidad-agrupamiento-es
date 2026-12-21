@@ -1,0 +1,26 @@
+[project]
+name = "experimento-estabilidad"
+version = "0.1.0"
+description = "Experimento del artículo: medidas de estabilidad sin etiquetas para el agrupamiento de textos en español."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Preparación de los corpus, análisis estadístico y figura (pasos 01, 02, 05 y 08).
+    "numpy",
+    "pandas",
+    "pyarrow>=17",
+    "scipy",
+]
+
+[dependency-groups]
+# Pasos 03, 04 y 06: núcleo de clusterpipe (limpieza, TF-IDF, selección de k y k-means), v0.3.1.
+# Repositorio privado: se instala solo con --group medidas y requiere acceso.
+medidas = ["clusterpipe"]
+
+[tool.uv]
+# Proyecto de scripts: no se empaqueta ni se instala a sí mismo.
+package = false
+
+[tool.uv.sources]
+# v0.3.1 = commit 5498530578ea0dbf8a3547d4d679c1c05cfbb708. Repositorio privado: requiere acceso
+# por SSH a GitHub.
+clusterpipe = { git = "ssh://git@github.com/AaronDLF/clusterpipe.git", rev = "5498530578ea0dbf8a3547d4d679c1c05cfbb708" }

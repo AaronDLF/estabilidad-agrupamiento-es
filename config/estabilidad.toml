@@ -1,0 +1,71 @@
+# Parámetros de las medidas de estabilidad (Sección 2.4 del artículo). La justificación de cada
+# valor está en el artículo; aquí se resume en una línea.
+
+# Semilla base: la de la configuración de partida de clusterpipe (RunConfig.seed). La repetición r
+# usa la semilla semilla_base + r, tanto para el muestreo como para k-means.
+semilla_base = 42
+
+# Cada agrupamiento se ajusta igual que el ajuste final de clusterpipe: k-means++ con
+# n_init_final = 10 inicializaciones (se toma de RunConfig, no se redefine aquí).
+
+[semilla]
+# R de la configuración de partida (RunConfig.stability_runs): se evalúa la medida tal como la
+# herramienta la calcula.
+R = 5
+# Comprobación del error de estimación de R = 5 (190 pares frente a 10).
+R_comprobacion = 20
+
+[datos]
+# Agrupamientos por medida. 100 = valor por defecto de fpc::clusterboot (B) y de
+# fpc::prediction.strength (2 x M, con M = 50 divisiones).
+B = 100
+# Divisiones en mitades de la fuerza de predicción: B / 2 = 50, cada una con 2 agrupamientos.
+divisiones_prediccion = 50
+
+[submuestreo]
+# Fracción principal: extremo superior del intervalo 10-40 % de Rezaei y Fränti (2020).
+rho = 0.4
+# Análisis de sensibilidad.
+rho_sensibilidad = [0.1, 0.2, 0.4, 0.6, 0.8]
+
+[representacion]
+# Las submuestras y remuestras son filas de la matriz TF-IDF del corpus completo: el vocabulario
+# no se recalcula (representación fija, Tabla tab:cadena).
+revectorizar = false
+
+[evaluacion]
+# Corpus sobre los que se compara cada medida con la calidad externa (mlsum10k: muestra de MLSUM,
+# ver config/preparacion.toml).
+corpus = ["wikinews", "sib200", "mlsum10k"]
+# Valores de k: de k_min a factor_k_max x K, con K el número de temas de referencia del corpus.
+# Es una decisión del diseño de la evaluación: ninguna medida conoce K.
+k_min = 2
+factor_k_max = 2
+# Además se registra el k que elige la configuración de partida (selección de clusterpipe con sus
+# valores por defecto, min_k = 2 y max_k = 30).
+
+[analisis]
+# Correlación de Spearman entre cada medida y la calidad externa, por corpus, con intervalo de
+# confianza bootstrap percentil sobre los valores de k.
+repeticiones_bootstrap = 10000
+confianza = 0.95
+semilla = 42
+
+[costo]
+# Corpus completo de MLSUM: submuestras de estos tamaños, cada una vectorizada por separado.
+tamanos = [1000, 5000, 10000, 20000, 50000, 100000]
+k = 8
+# Tiempo de un ajuste representativo de cada medida: mediana de estas repeticiones, con un hilo.
+repeticiones = 3
+hilos = 1
+# Fracciones de submuestreo cuyo costo se mide.
+rho = [0.1, 0.4]
+# "normal": k-means completo en todos los tamaños (comparación principal, resultados/costo.csv).
+# "clusterpipe": minibatch por encima de 50 000 filas por ajuste, como hace la herramienta
+# (resultados/costo_clusterpipe.csv).
+algoritmo = "normal"
+
+[ejecucion]
+# Procesos en paralelo para el paso 04 (0 = todos los núcleos). Cada proceso usa un hilo. No
+# cambia los resultados: cada repetición tiene su semilla.
+procesos = 0

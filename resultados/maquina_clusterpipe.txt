@@ -1,0 +1,6 @@
+Linux-7.3.9-300.fc45.x86_64-x86_64-with-glibc2.44
+x86_64
+núcleos: 16
+hilos usados: 1
+python: 3.12.8
+algoritmo: clusterpipe

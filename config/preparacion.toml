@@ -1,0 +1,27 @@
+# Reglas del paso 02.
+
+[mlsum]
+# El campo topic de MLSUM es la sección de la URL de El País (212 valores). Mezcla temas con
+# formatos (opinión, álbumes, vídeos, blogs), ediciones regionales (ccaa, diario) y una sección en
+# inglés (elpais inenglish). Se conservan solo las secciones de noticias de actualidad de cada tema,
+# que identifican el tema sin ambigüedad. Ciencia no tiene sección "actualidad": se usa
+# "elpais ciencia". Todo lo demás se descarta.
+incluir_titulo = true
+
+[mlsum.secciones]
+"politica actualidad" = "política"
+"economia actualidad" = "economía"
+"cultura actualidad" = "cultura"
+"sociedad actualidad" = "sociedad"
+"internacional actualidad" = "internacional"
+"deportes actualidad" = "deportes"
+"tecnologia actualidad" = "tecnología"
+"elpais ciencia" = "ciencia"
+
+[mlsum_muestra]
+# Corpus de evaluación derivado de MLSUM: muestra aleatoria simple, sin usar la clasificación de
+# referencia, de los documentos preparados. 10 000 queda por debajo del límite de 20 000 de la
+# configuración de partida y hace viable la serie completa de k. El corpus completo se usa solo en
+# el experimento de costo (paso 06).
+n = 10000
+semilla = 42

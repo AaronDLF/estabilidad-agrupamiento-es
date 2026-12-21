@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+\definecolor{azul}{HTML}{1757AC}
+\definecolor{naranja}{HTML}{F47230}
+\definecolor{verde}{HTML}{00B894}
+\definecolor{violeta}{HTML}{9887EF}
+\pagestyle{empty}
+\newsavebox{\figura}
+\begin{document}
+\begin{lrbox}{\figura}%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=5mm, yticklabels at=edge left},
+  width=5.6cm, height=5.6cm, xmin=1.5, ymin=-0.05, ymax=1.03,
+  ytick={0,0.2,0.4,0.6,0.8,1}, xtick={2,4,...,16},
+  yticklabel style={/pgf/number format/use comma, /pgf/number format/fixed},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries}, xlabel={N\'umero de grupos ($k$)},
+  axis lines=left, axis line style={black!50,-}, tick style={black!50},
+  ymajorgrids, grid style={black!10}, legend columns=5,
+  legend style={draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=3mm}},
+]
+\nextgroupplot[title={Wikinews}, xmax=16.5, ylabel={Valor}]
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, azul, mark=*] coordinates {(2,0.4631) (3,0.3215) (4,0.2654) (5,0.2242) (6,0.2338) (7,0.1922) (8,0.1482) (9,0.1435) (10,0.1529) (11,0.1467) (12,0.1715) (13,0.1995) (14,0.1175) (15,0.1335) (16,0.1299)};
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, naranja, dashed, mark=square*] coordinates {(2,0.1590) (3,0.1057) (4,0.1106) (5,0.1021) (6,0.0917) (7,0.1054) (8,0.1170) (9,0.1062) (10,0.1167) (11,0.1165) (12,0.1170) (13,0.1406) (14,0.1132) (15,0.1169) (16,0.1209)};
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, verde, dash dot, mark=triangle*] coordinates {(2,0.7331) (3,0.4555) (4,0.3945) (5,0.3230) (6,0.3247) (7,0.2828) (8,0.2634) (9,0.2325) (10,0.2405) (11,0.2380) (12,0.2268) (13,0.2450) (14,0.2032) (15,0.2102) (16,0.2109)};
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, violeta, densely dotted, mark=diamond*] coordinates {(2,0.5609) (3,0.4301) (4,0.3539) (5,0.3020) (6,0.2595) (7,0.2349) (8,0.2121) (9,0.1913) (10,0.1865) (11,0.1725) (12,0.1614) (13,0.1533) (14,0.1469) (15,0.1406) (16,0.1323)};
+\addplot[black, line width=1.8pt, no marks] coordinates {(2,0.0600) (3,0.1684) (4,0.1583) (5,0.1416) (6,0.1654) (7,0.2511) (8,0.2297) (9,0.1591) (10,0.2216) (11,0.1876) (12,0.1897) (13,0.1993) (14,0.1666) (15,0.1443) (16,0.1585)};
+\nextgroupplot[title={SIB-200}, xmax=14.5, legend to name=leyenda]
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, azul, mark=*] coordinates {(2,0.0943) (3,0.1329) (4,0.1709) (5,0.1710) (6,0.1727) (7,0.1578) (8,0.2240) (9,0.1870) (10,0.1535) (11,0.1773) (12,0.1542) (13,0.1386) (14,0.1503)};
+\addlegendentry{Semilla}
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, naranja, dashed, mark=square*] coordinates {(2,0.0508) (3,0.0896) (4,0.1054) (5,0.0909) (6,0.1469) (7,0.1348) (8,0.1263) (9,0.1612) (10,0.1409) (11,0.1324) (12,0.1343) (13,0.1262) (14,0.1381)};
+\addlegendentry{Submuestreo}
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, verde, dash dot, mark=triangle*] coordinates {(2,0.8998) (3,0.7259) (4,0.5873) (5,0.5925) (6,0.4978) (7,0.4654) (8,0.4091) (9,0.3927) (10,0.3770) (11,0.3219) (12,0.2947) (13,0.2731) (14,0.2620)};
+\addlegendentry{Jaccard}
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, violeta, densely dotted, mark=diamond*] coordinates {(2,0.9178) (3,0.8189) (4,0.7131) (5,0.6760) (6,0.6308) (7,0.5792) (8,0.5444) (9,0.5182) (10,0.4842) (11,0.4753) (12,0.4587) (13,0.4569) (14,0.4457)};
+\addlegendentry{Predicci\'on}
+\addplot[black, line width=1.8pt, no marks] coordinates {(2,-0.0027) (3,0.0021) (4,-0.0028) (5,0.0029) (6,0.0134) (7,-0.0079) (8,0.0162) (9,0.0071) (10,0.0067) (11,0.0087) (12,0.0196) (13,0.0024) (14,0.0143)};
+\addlegendentry{ARI (calidad)}
+\nextgroupplot[title={MLSUM-10k}, xmax=16.5]
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, azul, mark=*] coordinates {(2,1.0000) (3,0.9396) (4,0.8921) (5,0.7600) (6,0.6352) (7,0.6661) (8,0.6889) (9,0.6534) (10,0.6629) (11,0.5976) (12,0.5888) (13,0.5845) (14,0.6201) (15,0.5571) (16,0.5664)};
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, naranja, dashed, mark=square*] coordinates {(2,0.9123) (3,0.7842) (4,0.8085) (5,0.5571) (6,0.7046) (7,0.6238) (8,0.6431) (9,0.5754) (10,0.5887) (11,0.5192) (12,0.5169) (13,0.5018) (14,0.5013) (15,0.4490) (16,0.4431)};
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, verde, dash dot, mark=triangle*] coordinates {(2,0.9736) (3,0.8888) (4,0.8934) (5,0.6869) (6,0.7731) (7,0.6441) (8,0.7081) (9,0.6165) (10,0.6147) (11,0.5897) (12,0.5913) (13,0.5735) (14,0.5510) (15,0.5111) (16,0.4996)};
+\addplot[line width=0.8pt, mark size=1.5pt, mark options={solid}, violeta, densely dotted, mark=diamond*] coordinates {(2,0.9202) (3,0.7498) (4,0.7019) (5,0.7084) (6,0.5978) (7,0.4781) (8,0.4211) (9,0.3860) (10,0.3670) (11,0.3309) (12,0.3233) (13,0.3028) (14,0.2895) (15,0.2641) (16,0.2567)};
+\addplot[black, line width=1.8pt, no marks] coordinates {(2,0.1169) (3,0.3038) (4,0.3836) (5,0.3739) (6,0.5095) (7,0.5155) (8,0.5049) (9,0.4809) (10,0.4858) (11,0.3692) (12,0.3664) (13,0.3650) (14,0.4260) (15,0.2839) (16,0.3810)};
+\end{groupplot}
+\node[anchor=north] at ([yshift=-11mm]group c2r1.south) {\pgfplotslegendfromname{leyenda}};
+\end{tikzpicture}%
+\end{lrbox}
+\pdfpagewidth=\wd\figura
+\pdfpageheight=\dimexpr\ht\figura+\dp\figura\relax
+\pdfhorigin=0pt
+\pdfvorigin=0pt
+\hoffset=0pt
+\voffset=0pt
+\shipout\box\figura
+\end{document}

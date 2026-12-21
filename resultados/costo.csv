@@ -1,0 +1,31 @@
+n,medida,ajustes,filas_por_ajuste,minibatch,seg_por_ajuste,seg_estimados
+1000,semilla,5,1000,False,0.3475,1.737
+1000,submuestreo rho=0.1,100,100,False,0.04881,4.881
+1000,submuestreo rho=0.4,100,400,False,0.1078,10.78
+1000,jaccard,100,1000,False,0.2765,27.65
+1000,prediccion,100,500,False,0.1466,14.66
+5000,semilla,5,5000,False,2.858,14.29
+5000,submuestreo rho=0.1,100,500,False,0.1467,14.67
+5000,submuestreo rho=0.4,100,2000,False,0.8599,85.99
+5000,jaccard,100,5000,False,2.548,254.8
+5000,prediccion,100,2500,False,1.304,130.4
+10000,semilla,5,10000,False,7.024,35.12
+10000,submuestreo rho=0.1,100,1000,False,0.3696,36.96
+10000,submuestreo rho=0.4,100,4000,False,2.145,214.5
+10000,jaccard,100,10000,False,6.008,600.8
+10000,prediccion,100,5000,False,3.27,327
+20000,semilla,5,20000,False,21.23,106.2
+20000,submuestreo rho=0.1,100,2000,False,0.8713,87.13
+20000,submuestreo rho=0.4,100,8000,False,4.926,492.6
+20000,jaccard,100,20000,False,18.35,1835
+20000,prediccion,100,10000,False,9.549,954.9
+50000,semilla,5,50000,False,59.57,297.8
+50000,submuestreo rho=0.1,100,5000,False,3.208,320.8
+50000,submuestreo rho=0.4,100,20000,False,20.49,2049
+50000,jaccard,100,50000,False,59.48,5948
+50000,prediccion,100,25000,False,32.18,3218
+100000,semilla,5,100000,False,142.2,711.1
+100000,submuestreo rho=0.1,100,10000,False,8.346,834.6
+100000,submuestreo rho=0.4,100,40000,False,45.61,4561
+100000,jaccard,100,100000,False,120,1.2e+04
+100000,prediccion,100,50000,False,63.52,6352
