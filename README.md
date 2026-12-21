@@ -115,3 +115,10 @@ exacta está en `config/preparacion.toml`.
 - Parámetros (Sección 2.4 del artículo), en `config/estabilidad.toml`: R = 5 con comprobación
   R = 20, B = 100, ρ = 0,4 con sensibilidad 0,1–0,8, k de 2 a 2K, ARI con AMI como control,
   Spearman con intervalo bootstrap y Friedman complementario, costo con k = 8, un hilo y k-means completo.
+
+## Licencia y cita
+
+El código, la configuración, la documentación y las tablas de resultados se publican con licencia
+[MIT](LICENSE). La licencia no cubre los corpus, que conservan la suya (ver [DATOS.md](DATOS.md)), ni
+clusterpipe, que es un repositorio privado. Para citar este trabajo, use los datos de
+[CITATION.cff](CITATION.cff).
