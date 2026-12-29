@@ -1,0 +1,11 @@
+# Referencia sin estructura (paso 09). Los parámetros de las medidas (R, B, rho, divisiones) son los
+# de config/estabilidad.toml.
+
+# Corpus evaluados. mlsum10k queda fuera por su costo.
+corpus = ["wikinews", "sib200"]
+# Matrices aleatorizadas por corpus. Con 20, el menor valor p por aleatorización es 1/21 = 0,048.
+replicas = 20
+# Intercambios entre pares de documentos por réplica, como múltiplo del número de documentos.
+intercambios_por_documento = 20
+# Semilla de la aleatorización (la réplica r usa [semilla, r]).
+semilla = 2026

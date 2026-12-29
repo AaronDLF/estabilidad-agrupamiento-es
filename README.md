@@ -22,6 +22,7 @@ artículo).
 | Descargar, verificar y preparar los corpus | 01, 02 | No |
 | Análisis estadístico y figura, a partir de `resultados/medidas.csv` | 05, 08 | No |
 | Recalcular los rasgos, las medidas y el costo | 03, 04, 06 | Sí |
+| Referencia sin estructura y diagnóstico de la fuerza de predicción | 09, 10 | Sí |
 
 ## Reproducir
 
@@ -36,6 +37,8 @@ uv run --group medidas pasos/p04_medidas.py   # medidas de estabilidad y calidad
 uv run pasos/p05_analisis.py     # correlaciones, Friedman (p aproximado y exacto) y error de R = 5
 uv run --group medidas pasos/p06_costo.py     # costo de cada medida según el número de documentos
 uv run pasos/p08_figura.py       # figura de las medidas y el ARI según k (requiere pdflatex)
+uv run --group medidas pasos/p09_referencia_nula.py         # medidas en 20 matrices aleatorizadas
+uv run --group medidas pasos/p10_diagnostico_prediccion.py  # por qué la fuerza de predicción sube sin estructura
 ```
 
 Tiempos aproximados en un equipo con 8 núcleos físicos (16 hilos): los pasos 01 a 03 tardan minutos (casi todo es
@@ -51,6 +54,10 @@ principal. Con `"clusterpipe"` reproduce el comportamiento de la herramienta, qu
 cuando un ajuste tiene más de 50 000 filas, y escribe `resultados/costo_clusterpipe.csv`. Como el
 umbral se aplica a las filas de cada ajuste, con n = 100 000 la semilla y Jaccard usan minibatch y
 la fuerza de predicción y el submuestreo no, por eso no se mezclan las dos tablas.
+
+El paso 09 aleatoriza la presencia de términos de Wikinews y SIB-200 conservando los totales por
+documento y por término (`config/referencia_nula.toml`), repite las medidas y las compara con las
+reales. Tardó 50 min con 16 procesos y también guarda resultados parciales. El paso 10 tarda segundos.
 
 Cada paso solo lee lo que produjo el anterior. Se puede repetir sin efectos laterales.
 

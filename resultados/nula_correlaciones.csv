@@ -1,0 +1,17 @@
+corpus,calidad,medida,spearman,ic_bajo,ic_alto,k_max_corregida
+wikinews,ARI,sem_R5,-0.1500,-0.6479,0.4845,2
+wikinews,AMI,sem_R5,0.2393,-0.3924,0.7916,2
+wikinews,ARI,sub_rho0.4,0.1536,-0.4260,0.7432,2
+wikinews,AMI,sub_rho0.4,0.1536,-0.4565,0.7782,2
+wikinews,ARI,jaccard_media,-0.1179,-0.6320,0.5228,2
+wikinews,AMI,jaccard_media,0.3107,-0.3211,0.8382,2
+wikinews,ARI,prediccion,0.2214,-0.4344,0.8037,4
+wikinews,AMI,prediccion,0.6179,0.0761,0.9563,4
+sib200,ARI,sem_R5,0.2637,-0.3663,0.7614,8
+sib200,AMI,sem_R5,0.0440,-0.5722,0.6328,8
+sib200,ARI,sub_rho0.4,0.1484,-0.4556,0.6648,6
+sib200,AMI,sub_rho0.4,0.2857,-0.3011,0.7430,6
+sib200,ARI,jaccard_media,0.0989,-0.7006,0.6724,2
+sib200,AMI,jaccard_media,-0.0659,-0.6410,0.6303,2
+sib200,ARI,prediccion,-0.2308,-0.8182,0.3938,2
+sib200,AMI,prediccion,-0.5989,-0.9543,0.0169,2
