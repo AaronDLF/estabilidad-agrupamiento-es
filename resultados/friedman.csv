@@ -1,3 +1,3 @@
-calidad,corpus,chi2,p,rango_medio: Fuerza de predicción,rango_medio: Jaccard (media ponderada),rango_medio: Semilla (R=5),rango_medio: Submuestreo (rho=0.4)
-ARI,3,8.2000,0.0421,4.0000,2.3333,2.6667,1.0000
-AMI,3,3.4000,0.3340,3.6667,2.0000,2.3333,2.0000
+calidad,corpus,chi2,p,p_exacto,rango_medio: Fuerza de predicción,rango_medio: Jaccard (media ponderada),rango_medio: Semilla (R=5),rango_medio: Submuestreo (rho=0.4)
+ARI,3,8.2000,0.0421,0.0174,4.0000,2.3333,2.6667,1.0000
+AMI,3,3.4000,0.3340,0.4462,3.6667,2.0000,2.3333,2.0000

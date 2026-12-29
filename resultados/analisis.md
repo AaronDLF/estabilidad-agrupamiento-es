@@ -22,9 +22,9 @@
 
 ## Friedman entre corpus (complementario)
 
-calidad  corpus  chi2        p  rango_medio: Fuerza de predicción  rango_medio: Jaccard (media ponderada)  rango_medio: Semilla (R=5)  rango_medio: Submuestreo (rho=0.4)
-    ARI       3   8.2 0.042054                           4.000000                                2.333333                    2.666667                                 1.0
-    AMI       3   3.4 0.333965                           3.666667                                2.000000                    2.333333                                 2.0
+calidad  corpus  chi2        p  p_exacto  rango_medio: Fuerza de predicción  rango_medio: Jaccard (media ponderada)  rango_medio: Semilla (R=5)  rango_medio: Submuestreo (rho=0.4)
+    ARI       3   8.2 0.042054  0.017361                           4.000000                                2.333333                    2.666667                                 1.0
+    AMI       3   3.4 0.333965  0.446181                           3.666667                                2.000000                    2.333333                                 2.0
 
 ## Diferencia absoluta entre R=5 y R=20
 

@@ -3,7 +3,8 @@
 - Dentro de cada corpus: correlación de Spearman entre la medida y la calidad externa a lo largo de
   los valores de k, con intervalo de confianza bootstrap percentil (se remuestrean los valores de k).
 - Entre corpus: prueba de Friedman sobre las correlaciones de las medidas principales y rango medio
-  de cada medida. Con tres corpus la prueba tiene poca potencia: se informa como complementaria.
+  de cada medida. Con tres corpus la prueba tiene poca potencia: se informa como complementaria. Se
+  dan dos valores p: `p`, con la aproximación ji cuadrado, y `p_exacto`, por enumeración.
 - Error de estimación de la medida por semilla: diferencia entre R y R_comprobacion.
 
 Entrada: resultados/medidas.csv. Salidas: resultados/correlaciones.csv, resultados/friedman.csv,
@@ -13,6 +14,9 @@ resultados/semilla_R.csv y resultados/analisis.md.
 """
 
 from __future__ import annotations
+
+from collections import Counter
+from itertools import permutations
 
 import numpy as np
 import pandas as pd
@@ -55,6 +59,29 @@ def spearman_ic(x, y, reps: int, confianza: float, rng) -> tuple[float, float, f
     return float(rho), float(np.quantile(muestras, a)), float(np.quantile(muestras, 1 - a))
 
 
+def friedman_p_exacto(rangos: np.ndarray) -> float:
+    """P(estadístico >= observado) si las k! ordenaciones de cada corpus son equiprobables.
+
+    `rangos` tiene una fila por corpus y una columna por medida. Con n y k fijos, el estadístico de
+    Friedman crece con la suma de cuadrados de las sumas de rangos, así que basta comparar esa suma.
+    Con empates la enumeración no es válida y se devuelve NaN.
+    """
+    n, k = rangos.shape
+    if any(len(set(fila)) < k for fila in rangos.tolist()):
+        return float("nan")
+    ordenaciones = list(permutations(range(1, k + 1)))
+    sumas = Counter({(0,) * k: 1})
+    for _ in range(n):
+        siguiente: Counter = Counter()
+        for suma, veces in sumas.items():
+            for orden in ordenaciones:
+                siguiente[tuple(a + b for a, b in zip(suma, orden))] += veces
+        sumas = siguiente
+    observado = sum(int(s) ** 2 for s in rangos.sum(axis=0))
+    extremos = sum(v for suma, v in sumas.items() if sum(s * s for s in suma) >= observado)
+    return extremos / len(ordenaciones) ** n
+
+
 def main() -> None:
     P = leer_config("estabilidad")
     A = P["analisis"]
@@ -81,12 +108,13 @@ def main() -> None:
         fila = {"calidad": nombre_calidad, "corpus": matriz.shape[0]}
         if matriz.notna().all().all():
             estadistico = friedmanchisquare(*[matriz[c] for c in matriz.columns])
-            fila.update(chi2=estadistico.statistic, p=estadistico.pvalue)
             # Rango 1 = la correlación más alta en ese corpus.
             rangos = matriz.apply(lambda r: pd.Series(rankdata(-r.to_numpy()), index=r.index), axis=1)
+            fila.update(chi2=estadistico.statistic, p=estadistico.pvalue,
+                        p_exacto=friedman_p_exacto(rangos.to_numpy()))
             fila.update({f"rango_medio: {c}": v for c, v in rangos.mean().items()})
         else:
-            fila.update(chi2=np.nan, p=np.nan, nota="alguna correlación no está definida")
+            fila.update(chi2=np.nan, p=np.nan, p_exacto=np.nan, nota="alguna correlación no está definida")
         resumen_friedman.append(fila)
     pd.DataFrame(resumen_friedman).to_csv(RESULTADOS / "friedman.csv", index=False,
                                           float_format="%.4f")

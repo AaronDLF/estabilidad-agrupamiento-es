@@ -33,7 +33,7 @@ uv run pasos/p01_descargar.py    # descarga los corpus y verifica sus sumas SHA-
 uv run pasos/p02_preparar.py     # tabla id/texto/tema por corpus
 uv run --group medidas pasos/p03_rasgos.py    # rasgos de los corpus (Sección 2.3 del artículo)
 uv run --group medidas pasos/p04_medidas.py   # medidas de estabilidad y calidad externa por corpus y k
-uv run pasos/p05_analisis.py     # correlaciones, Friedman y error de R = 5
+uv run pasos/p05_analisis.py     # correlaciones, Friedman (p aproximado y exacto) y error de R = 5
 uv run --group medidas pasos/p06_costo.py     # costo de cada medida según el número de documentos
 uv run pasos/p08_figura.py       # figura de las medidas y el ARI según k (requiere pdflatex)
 ```
